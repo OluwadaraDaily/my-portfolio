@@ -4,7 +4,7 @@ import AppButton from "../../components/Button/Button.vue";
 
 <template>
   <div class="main-introduction">
-    <p class="md header">Nice to meet you! I'm <span class="name">Oluwadara Oloye</span></p>
+    <h1 class="header">Nice to meet you! I'm <span class="name">Oluwadara Oloye</span></h1>
     <p class="xs bio">
       Based in Nigeria, I am a software engineer passionate about building software products that proffer real-life solutions to
       real problems.

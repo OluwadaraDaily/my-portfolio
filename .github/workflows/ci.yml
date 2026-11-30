@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+      - name: Smoke test
+        run: |
+          npx playwright install --with-deps chromium
+          npm test
+
+      # Dead links warn instead of failing: free-tier hosts sleep and come back.
+      - name: Link check
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          fail: false
+          args: >-
+            --no-progress
+            --max-retries 4 --retry-wait-time 10 --timeout 90
+            --accept 200..=299,429,999
+            --exclude 'youtube\.com/watch\?v=\$'
+            'dist/**/*.html' 'src/data/*.js'
+      - name: Report dead links
+        if: steps.lychee.outputs.exit_code != 0
+        run: |
+          grep -E '^\* \[' lychee/out.md | while read -r line; do
+            echo "::warning title=Dead link::$line"
+          done
+          cat lychee/out.md >> "$GITHUB_STEP_SUMMARY"

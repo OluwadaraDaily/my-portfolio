@@ -102,8 +102,17 @@ This is a Vue 3 + Vite site. Use the Node version in `.nvmrc` and run
 - `npx prettier --check <changed files>` checks formatting. `npm run format`
   rewrites everything under `src/`.
 - `git diff --check` checks whitespace in the change.
+- `npm test` runs the Playwright smoke test against the built site: `/` and
+  one project page must show a heading and log no console errors. Run
+  `npm run build` first, and `npx playwright install chromium` once.
 - For UI changes, run `npm run dev` and look at the affected pages.
 
-The repo has no automated tests. Existing files already fail ESLint and
-Prettier, so check only the files you changed and don't reformat others.
+CI (`.github/workflows/ci.yml`) runs the build and the smoke test on every PR
+and push to `master`, then runs lychee over `dist/` and the URLs in
+`src/data/`. A dead link shows up as a warning on the run, not a failure, so
+read the warnings and the job summary. To run the link check locally:
+`lychee --max-retries 4 --timeout 90 'dist/**/*.html' 'src/data/*.js'`.
+
+The smoke test is the only automated test. Existing files already fail ESLint
+and Prettier, so check only the files you changed and don't reformat others.
 Keep generated evidence under `.artifacts/` and add it to `.gitignore`.
