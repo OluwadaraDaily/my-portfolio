@@ -11,72 +11,18 @@
     text-align: center;
   }
 
-  .form {
-    margin: 20px 0;
-    .input-div {
-      margin: 15px 0;
+  .contact-links {
+    margin: 30px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
 
-      .input-right-icon {
-        position: absolute;
-        right: 0;
-        top: 50%;
-        transform: translateY(-50%);
-      }
-      .input {
-        // position: relative;
-        width: 100%;
-        padding: 10px 0 10px 10px;
-        background-color: transparent;
-        border: none;
-        border-bottom: 1px solid var(--white);
-        outline: none;
-        caret-color: var(--white);
-        color: var(--white);
-        font-family: 'Space Grotesk', sans-serif;
-        text-transform: uppercase;
-        line-height: 1.5;
-        &::placeholder {
-          color: var(--white);
-          font-family: 'Space Grotesk', sans-serif;
-          text-transform: uppercase;
-          opacity: .5;
-        }
-        &::selection {
-          background-color: var(--white);
-          color: var(--black)
-        }
-      }
-
-      .error-input {
-        border-bottom: 1px solid var(--error);
-      }
-
-      .success-input {
-        border-bottom: 1px solid var(--green);
-      }
-
-      .error-span {
-        text-align: right;
-        margin-top: 5px;
-        .error-message {
-          color: var(--error);
-          font-weight: 500;
-        }
-      }
-  
-    }
-
-    .form-btn {
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .form-status {
-      text-align: right;
-      margin-top: 10px;
-      font-weight: 500;
-      &.success-message { color: var(--green); }
-      &.error-message { color: var(--error); }
+    .email {
+      color: var(--white);
+      font-size: var(--text-m);
+      font-weight: 700;
+      word-break: break-all;
     }
   }
 }
@@ -84,7 +30,8 @@
 // Tablet View
 @media (min-width: 660px) and (max-width: 1024px) {
   .main-contact {
-    .sub-title, .form {
+    .sub-title,
+    .contact-links {
       max-width: 70%;
       margin: 0 auto;
     }
@@ -99,7 +46,8 @@
 
     .contact-text {
       flex: 1;
-      .title, .sub-title {
+      .title,
+      .sub-title {
         text-align: left;
       }
       .title {
@@ -110,8 +58,10 @@
         font-size: var(--text-s);
       }
     }
-    .form {
+    .contact-links {
       flex: 1;
+      margin: 0;
+      align-items: flex-end;
     }
   }
 }

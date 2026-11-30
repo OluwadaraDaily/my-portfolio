@@ -1,6 +1,6 @@
 # Oluwadara Oloye: Portfolio
 
-My personal site. It lists my projects with links to the live app, code, and demo videos, and has a contact form.
+My personal site. It lists my projects with links to the live app, code, and demo videos, and how to contact me.
 
 Live site: https://oluwadara-oloye.netlify.app/
 
@@ -10,8 +10,7 @@ Live site: https://oluwadara-oloye.netlify.app/
 
 - [Vue 3](https://vuejs.org/) and [Vite](https://vite.dev/)
 - SCSS
-- [Vuelidate](https://vuelidate-next.netlify.app/) for form validation
-- Netlify for hosting and form submissions
+- Netlify for hosting
 
 ## Run it locally
 
