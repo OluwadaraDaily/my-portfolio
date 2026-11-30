@@ -108,10 +108,10 @@ This is a Vue 3 + Vite site. Use the Node version in `.nvmrc` and run
 - For UI changes, run `npm run dev` and look at the affected pages.
 
 CI (`.github/workflows/ci.yml`) runs the build and the smoke test on every PR
-and push to `master`, then runs lychee over `dist/` and the URLs in
-`src/data/`. A dead link shows up as a warning on the run, not a failure, so
+and push to `master`. A second job runs lychee over `dist/` and the URLs in
+`src/data/`. It can take several minutes when a host is down. A dead link shows up as a warning on the run, not a failure, so
 read the warnings and the job summary. To run the link check locally:
-`lychee --max-retries 4 --timeout 90 'dist/**/*.html' 'src/data/*.js'`.
+`lychee --max-retries 2 --timeout 60 --root-dir "$PWD/dist" --fallback-extensions html 'dist/**/*.html' 'src/data/*.js'`.
 
 The smoke test is the only automated test. Existing files already fail ESLint
 and Prettier, so check only the files you changed and don't reformat others.
