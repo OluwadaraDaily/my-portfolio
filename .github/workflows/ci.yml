@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Smoke test
+        run: |
+          npx playwright install --with-deps chromium
+          npm test
+
+  # Separate job: a sleeping free-tier host can hold this for minutes.
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Dead links warn instead of failing. LinkedIn (999) and X (403) block CI runners.
+      - name: Link check
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          fail: false
+          args: >-
+            --no-progress
+            --max-retries 2 --retry-wait-time 10 --timeout 60
+            --accept 200..=299,429,999
+            --exclude 'youtube\.com/watch\?v=\$'
+            --exclude '^https://x\.com/'
+            --root-dir ${{ github.workspace }}/dist --fallback-extensions html
+            'dist/**/*.html' 'src/data/*.js'
+      - name: Report dead links
+        if: steps.lychee.outputs.exit_code != 0
+        run: |
+          # One warning per URL; GitHub shows only 10 annotations per step.
+          grep -E '^\* \[' lychee/out.md | sed 's/ (at [^)]*)//' | sort -u | while read -r line; do
+            echo "::warning title=Dead link::$line"
+          done
