@@ -1,6 +1,6 @@
 import { projects } from '../data/projects'
 
-export const site = 'https://oluwadara-oloye.netlify.app'
+export const site = 'https://oluwadaradaily.com'
 
 const home = {
   title: 'Oluwadara Oloye | Portfolio',
