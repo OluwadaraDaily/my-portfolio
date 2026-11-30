@@ -11,7 +11,8 @@ const home = {
 
 // Title, description and og:image for a path. Unknown paths get the home page's.
 export function headFor(path) {
-  const project = projects.find((p) => path === `/projects/${p.slug}`)
+  // The router also matches /projects/<slug>/, so drop a trailing slash before comparing.
+  const project = projects.find((p) => path.replace(/\/$/, '') === `/projects/${p.slug}`)
   if (!project) return home
   return {
     title: `${project.name} | Oluwadara Oloye`,
