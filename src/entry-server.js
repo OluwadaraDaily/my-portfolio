@@ -4,6 +4,7 @@ import { renderToString } from 'vue/server-renderer'
 import App from './App.vue'
 import createRouter from './router'
 import { projects } from './data/projects'
+export { headFor, site } from './router/head'
 
 export const routes = ['/', ...projects.map((p) => `/projects/${p.slug}`)]
 
