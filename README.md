@@ -2,7 +2,7 @@
 
 My personal site. It lists my projects with links to the live app, code, and demo videos, and has a contact form.
 
-Live site: https://oluwadara-oloye.netlify.app/
+Live site: https://oluwadaradaily.com/
 
 ![Home page](./public/og-image.png)
 
@@ -23,7 +23,7 @@ npm run dev     # dev server
 npm run build   # production build in dist/
 ```
 
-The projects on the home page live in `src/data/constants.js`.
+The projects on the home page live in `src/data/projects.js`.
 
 ## Elsewhere
 

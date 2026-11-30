@@ -85,45 +85,6 @@ export const projects = [
     }
   },
   {
-    slug: 'asset-processing-pipeline',
-    name: 'Asset Processing Pipeline',
-    year: 2025,
-    featured: false,
-    tagline: 'Processes uploaded images, videos and other assets.',
-    image: 'asset-processing-pipeline.png',
-    techStack: ['Laravel', 'PHP', 'Vue', 'Docker', 'PostgreSQL'],
-    links: {
-      live: 'https://asset-processing-pipeline-latest.onrender.com',
-      repo: 'https://github.com/OluwadaraDaily/asset-processing-pipeline'
-    },
-    media: [
-      {
-        type: 'linkedin',
-        url: 'https://www.linkedin.com/posts/oluwadara-oloye_as-a-continuation-from-my-previous-post-activity-7409678919550779392-DE20?utm_source=share&utm_medium=member_desktop&rcm=ACoAACbQcbwBywqlBXG2ORfkgxsnpWUpLwzNrr4',
-        title: 'Demo video'
-      }
-    ],
-    story: {
-      problem:
-        'Resizing a large image during the upload request makes the upload slow and can time it out.',
-      approach:
-        'The app saves the upload first, then a Laravel queue job resizes the image with Intervention Image. When the job finishes or fails, the server broadcasts an event through Laravel Reverb and the Vue frontend shows the new status.',
-      tradeoffs: [
-        {
-          decision: 'Resize in a queue job instead of during the upload request',
-          why: 'The upload returns right away, and a failed resize retries up to three times without the user uploading again.',
-          cost: 'There is more to run: a queue worker, a WebSocket server, and job states the UI has to show.'
-        },
-        {
-          decision: 'Run everything in one Docker container',
-          why: 'Supervisor starts nginx, PHP-FPM, the queue worker and Reverb together, so the app deploys as one Render service.',
-          cost: "The parts can't scale separately. A batch of large resizes competes with web requests for the same CPU and memory."
-        }
-      ],
-      learned: ''
-    }
-  },
-  {
     slug: 'call-me-reminder',
     name: 'Call Me Reminder',
     year: 2026,
