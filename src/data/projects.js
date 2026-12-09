@@ -160,39 +160,6 @@ export const projects = [
       ],
       learned: ''
     }
-  },
-  {
-    slug: 'audiophile',
-    name: 'Audiophile',
-    year: 2024,
-    featured: false,
-    tagline: 'Online store for audio equipment.',
-    image: 'audiophile.png',
-    techStack: ['Vue', 'Pinia', 'Composition API', 'Node', 'Knex', 'Express'],
-    links: {
-      live: 'https://audiophiled.netlify.app/',
-      repo: 'https://github.com/OluwadaraDaily/audiophile-ui'
-    },
-    media: [],
-    story: {
-      problem:
-        'Audiophile is an online store for headphones, speakers and earphones. It needed product pages, a cart and a checkout flow that work on phones and desktops.',
-      approach:
-        'The Vue 3 frontend uses Pinia for the cart, billing and shipping state, and Vue Router for pages. A separate Express API uses Knex migrations and MySQL and runs in Docker.',
-      tradeoffs: [
-        {
-          decision: 'Keep the cart in localStorage',
-          why: 'Shoppers can add items without an account, and the cart survives a page reload.',
-          cost: "The cart stays on one browser. The API has cart tables, but the UI doesn't use them."
-        },
-        {
-          decision: 'Ship the product data with the frontend',
-          why: 'Pages load without waiting on an API call, and the store keeps working if the API is down.',
-          cost: 'Changing a price or adding a product means deploying the frontend again.'
-        }
-      ],
-      learned: ''
-    }
   }
 ]
 
