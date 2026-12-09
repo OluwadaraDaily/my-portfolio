@@ -4,6 +4,30 @@
   margin: 30px auto 80px;
 }
 
+.repo-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 6px 14px;
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  color: var(--white);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-decoration: none;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(78, 225, 160, 0.15);
+  }
+}
+
 .video {
   aspect-ratio: 16 / 9;
   margin-bottom: 30px;

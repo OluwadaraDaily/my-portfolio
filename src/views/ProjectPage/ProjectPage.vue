@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { projects, mediaUrl } from '../../data/projects'
+import GitHub from '../../components/icons/GitHub.vue'
 
 const project = projects.find((p) => p.slug === useRoute().params.slug)
 const story = project?.story ?? {}
@@ -23,6 +24,17 @@ const sections = project
 <template>
   <div class="project-page">
     <template v-if="project">
+      <a
+        v-if="project.links.repo"
+        class="repo-tag"
+        :href="project.links.repo"
+        target="_blank"
+        rel="noopener"
+      >
+        <GitHub aria-hidden="true" />
+        View code on GitHub
+      </a>
+
       <div v-if="videoId" class="video">
         <iframe
           v-if="playing"
@@ -46,13 +58,8 @@ const sections = project
       <ul class="tech-stack">
         <li v-for="item in project.techStack" :key="item">{{ item }}</li>
       </ul>
-      <div class="links">
-        <a v-if="project.links.live" :href="project.links.live" target="_blank" rel="noopener">
-          Live project
-        </a>
-        <a v-if="project.links.repo" :href="project.links.repo" target="_blank" rel="noopener">
-          View code
-        </a>
+      <div v-if="project.links.live" class="links">
+        <a :href="project.links.live" target="_blank" rel="noopener">Live project</a>
       </div>
 
       <section v-for="section in sections" :key="section.title">
