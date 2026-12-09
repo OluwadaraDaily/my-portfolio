@@ -8,6 +8,42 @@
 // TODO(owner): fill in story.learned for each project.
 export const projects = [
   {
+    slug: 'private-knowledge-worker',
+    name: 'Private Knowledge Worker',
+    year: 2026,
+    featured: true,
+    tagline: 'Answers questions about your Google Docs, with sources.',
+    techStack: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'OpenAI', 'React', 'TypeScript'],
+    // The repo is private and there is no live site yet.
+    links: {},
+    media: [],
+    story: {
+      problem:
+        'Years of notes sit in Google Docs across many folders. Drive search matches words, but it cannot answer a question like “what did we decide about X?” or point to the paragraph that says so.',
+      approach:
+        'A FastAPI backend connects to Google Drive with read-only OAuth, syncs the Docs in the folders you pick, and splits each Doc into chunks along its headings. Postgres with pgvector stores the chunks and their OpenAI embeddings. A question runs vector search and Postgres full-text search and merges the two rankings. The chat model then answers and cites the chunks it used. Questions about recently changed files go to a metadata search instead.\n\nA React frontend runs syncs, search and chat. Its Evals page compares chunking and retrieval setups on a set of test questions and scores each run by Hit@K and MRR.',
+      tradeoffs: [
+        {
+          decision: 'Merge vector and keyword results with Reciprocal Rank Fusion',
+          why: 'Vector search finds paraphrases but misses exact names and terms, which keyword search catches. Fusing by rank avoids tuning two unrelated score scales against each other.',
+          cost: 'Every question runs two searches, and the fusion uses only where a chunk ranked, not how strong the match was.'
+        },
+        {
+          decision: 'Ask Google for read-only Drive and Docs scopes',
+          why: 'The app cannot change or delete anything in the account it reads.',
+          cost: 'It cannot write anything back to Drive, such as notes or links to answers.'
+        },
+        {
+          decision:
+            'Save evaluation runs with question ids and ranks, never question or document text',
+          why: 'Run results can be shared and compared without leaking private notes.',
+          cost: 'To see why a question failed, you look up its id in the private question file.'
+        }
+      ],
+      learned: ''
+    }
+  },
+  {
     slug: 'account-manager',
     name: 'Account Manager',
     year: 2026,

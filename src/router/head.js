@@ -17,6 +17,6 @@ export function headFor(path) {
   return {
     title: `${project.name} | Oluwadara Oloye`,
     description: project.tagline,
-    image: `/images/${project.image}`
+    image: project.image ? `/images/${project.image}` : home.image
   }
 }
