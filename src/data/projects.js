@@ -16,7 +16,13 @@ export const projects = [
     techStack: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'OpenAI', 'React', 'TypeScript'],
     // The repo is private and there is no live site yet.
     links: {},
-    media: [],
+    media: [
+      {
+        type: 'youtube',
+        id: 'OsBKwv6SXR0',
+        title: 'Demo video'
+      }
+    ],
     story: {
       problem:
         'Years of notes sit in Google Docs across many folders. Drive search matches words, but it cannot answer a question like “what did we decide about X?” or point to the paragraph that says so.',
