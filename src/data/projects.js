@@ -14,8 +14,10 @@ export const projects = [
     featured: true,
     tagline: 'Answers questions about your Google Docs, with sources.',
     techStack: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'OpenAI', 'React', 'TypeScript'],
-    // The repo is private and there is no live site yet.
-    links: {},
+    // No live site yet.
+    links: {
+      repo: 'https://github.com/OluwadaraDaily/knowledge-worker'
+    },
     media: [
       {
         type: 'youtube',
