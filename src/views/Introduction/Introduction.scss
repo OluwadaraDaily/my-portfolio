@@ -20,7 +20,10 @@
     margin-bottom: 15px;
   }
   .contact-me {
-    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 20px;
   }
 }
 
@@ -37,7 +40,7 @@
       text-align: left;
     }
     .contact-me {
-      text-align: left;
+      justify-content: flex-start;
     }
   }
 }
