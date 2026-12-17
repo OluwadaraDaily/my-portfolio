@@ -1,5 +1,6 @@
 <script setup>
 import AppButton from "../../components/Button/Button.vue";
+import { cv } from "../../data/socialLinks";
 </script>
 
 <template>
@@ -11,6 +12,13 @@ import AppButton from "../../components/Button/Button.vue";
     </p>
     <div class="contact-me">
       <AppButton button-text="Contact Me" href="#contact"/>
+      <AppButton
+        button-text="View CV"
+        :href="cv.view"
+        target="_blank"
+        rel="noopener"
+      />
+      <AppButton button-text="Download CV" :href="cv.download" />
     </div>
   </div>
 </template>
